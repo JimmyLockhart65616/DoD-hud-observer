@@ -1094,7 +1094,7 @@ Each of these produces a plausible wrong answer rather than an error:
 - **Collation.** `hlstats_Events_*` are `utf8mb4_unicode_ci`, `ktp_*` are
   `utf8mb4_0900_ai_ci`; joining `match_id` across the two families without an
   explicit COLLATE raises "Illegal mix of collations".
-- **SteamID format.** `hlstats_PlayerUniqueIds.uniqueId` is `1:748805` with no
+- **SteamID format.** `hlstats_PlayerUniqueIds.uniqueId` is `1:2000000011` with no
   `STEAM_0:` prefix. Cross the boundary with `toHlstatsUniqueId`/`toHudSteamId`;
   comparing the raw forms silently matches nothing.
 - **Receipt vs producer time.** Rows are stamped when the daemon receives them.
