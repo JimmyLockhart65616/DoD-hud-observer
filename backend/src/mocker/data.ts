@@ -354,7 +354,7 @@ export default [
     // half). The kill feed shows "Polak (TK x1)". Polak TKs again at 21800 →
     // "(TK x2)", demonstrating the running count the caster asked for.
     { "kill":     { "time": 21000, "killer_id": "STEAM_0:0:2005", "victim_id": "STEAM_0:0:2004", "weapon": "kar",  "kill_type": "teamkill", "kill_class": "gun", "headshot": false, "victim_prone": false, "killer_prone": false, "killer_tk_count": 1, "assist_ids": [] } },
-    { "user_say": { "time": 21500, "user_id": "STEAM_0:0:2004", "team_only": true, "message": "WTF POLAK" } },
+    { "user_say": { "time": 21500, "user_id": "STEAM_0:0:2004", "team_only": true, "message": "watch your fire" } },
     { "kill":     { "time": 21800, "killer_id": "STEAM_0:0:2005", "victim_id": "STEAM_0:0:2002", "weapon": "kar",  "kill_type": "teamkill", "kill_class": "gun", "headshot": false, "victim_prone": false, "killer_prone": false, "killer_tk_count": 2, "assist_ids": [] } },
 
     // Self-frag — BitchX cooks a grenade too long and blows himself up. DODX
