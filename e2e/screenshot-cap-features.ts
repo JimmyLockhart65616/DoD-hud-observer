@@ -19,12 +19,12 @@ import { createServer } from 'http';
 import * as path from 'path';
 
 const ALLIES: [string, string][] = [
-    ['STEAM_0:0:1', 'mogers'], ['STEAM_0:0:2', 'fallen'], ['STEAM_0:0:3', 'sTarK'],
-    ['STEAM_0:0:4', 'Lick.Stick'], ['STEAM_0:0:5', 'mizgif'], ['STEAM_0:0:6', 'bing bong'],
+    ['STEAM_0:0:1', 'Allies 1'], ['STEAM_0:0:2', 'Allies 2'], ['STEAM_0:0:3', 'Allies 3'],
+    ['STEAM_0:0:4', 'Allies 4'], ['STEAM_0:0:5', 'Allies 5'], ['STEAM_0:0:6', 'Allies 6'],
 ];
 const AXIS: [string, string][] = [
-    ['STEAM_0:1:1', 'warchild'], ['STEAM_0:1:2', 'jele'], ['STEAM_0:1:3', 'Gorilla'],
-    ['STEAM_0:1:4', 'm00cat'], ['STEAM_0:1:5', 'stealth'], ['STEAM_0:1:6', 'player'],
+    ['STEAM_0:1:1', 'Axis 1'], ['STEAM_0:1:2', 'Axis 2'], ['STEAM_0:1:3', 'Axis 3'],
+    ['STEAM_0:1:4', 'Axis 4'], ['STEAM_0:1:5', 'Axis 5'], ['STEAM_0:1:6', 'Axis 6'],
 ];
 
 const j = (event: string, payload: Record<string, unknown>) =>
@@ -62,7 +62,7 @@ async function main() {
             flag_id: 0, flag_name: 'Anzio Plaza', new_owner: 'allies',
             captor_ids: ['STEAM_0:0:1', 'STEAM_0:0:2'],
         }));
-        // Feature 2: kill-on-point cap break (warchild broke the allies cap on The Bridge).
+        // Feature 2: kill-on-point cap break (Axis 1 broke the allies cap on The Bridge).
         socket.emit('cap_break', j('cap_break', {
             flag_id: 1, flag_name: 'The Bridge', reason: 'kill',
             breaker_id: 'STEAM_0:1:1', broke_team: 'allies',
@@ -71,7 +71,7 @@ async function main() {
         // Feature 3: the stats board (BRK column + capout-by title).
         if (phase === 'board') {
             socket.emit('player_stats_summary', j('player_stats_summary', {
-                reason: 'round_end', capout_team: 'allies', capout_by: 'mogers, fallen',
+                reason: 'round_end', capout_team: 'allies', capout_by: 'Allies 1, Allies 2',
                 players: boardRows(),
             }));
         }
@@ -93,7 +93,7 @@ async function main() {
     console.log(feedPath);
     await page1.close();
 
-    // Shot 2 — stats board with BRK column + "ALLIES CAPOUT BY mogers, fallen".
+    // Shot 2 — stats board with BRK column + "ALLIES CAPOUT BY Allies 1, Allies 2".
     phase = 'board';
     const page2 = await ctx.newPage();
     await page2.goto('http://localhost:3010/screen');

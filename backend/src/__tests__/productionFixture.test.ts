@@ -4,8 +4,11 @@
  * Replays a real captured 12MAN match (NY1, dod_thunder2, 2026-04-27 — 8997 events)
  * through the ingest pipeline. The fixture is plugin-emitted ground truth: every
  * envelope, every field, every weapon string, every team value comes from a real
- * production server. If ingest or MatchRecorder ever silently drops, mutates, or
- * rejects something the live plugin sends, this test fails.
+ * production server. The players' identities are the one exception: SteamIDs,
+ * names and chat text are synthetic (ids in an unassigned 2000000001+ band),
+ * swapped consistently so every join between events still holds. If ingest or
+ * MatchRecorder ever silently drops, mutates, or rejects something the live
+ * plugin sends, this test fails.
  *
  * Findings codified by this fixture (gaps the synthetic mocker missed):
  *   - `team` value `"spectator"` is real (player_team_change to spec)

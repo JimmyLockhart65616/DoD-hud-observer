@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Players` (
 CREATE TABLE IF NOT EXISTS `hlstats_PlayerUniqueIds` (
   `playerId` int unsigned NOT NULL DEFAULT '0',
   `uniqueId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ''
-      COMMENT 'SHORT form: 1:748805 — the HUD uses STEAM_0:1:748805',
+      COMMENT 'SHORT form: 1:2000000011 — the HUD uses STEAM_0:1:2000000011',
   `game` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `merge` int unsigned DEFAULT NULL,
   PRIMARY KEY (`uniqueId`,`game`),

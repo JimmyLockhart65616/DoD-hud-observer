@@ -23,8 +23,8 @@ const reason = (() => {
     return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : 'half_end';
 })();
 
-const NAMES_ALLIES = ['mogers', 'bing bong', 'sTarK', 'fallen', 'Lick.Stick', 'mizgif'];
-const NAMES_AXIS   = ['warchild', 'jele', 'player', 'Gorilla', 'm00cat', 'stealth'];
+const NAMES_ALLIES = ['Allies 1', 'Allies 2', 'Allies 3', 'Allies 4', 'Allies 5', 'Allies 6'];
+const NAMES_AXIS   = ['Axis 1', 'Axis 2', 'Axis 3', 'Axis 4', 'Axis 5', 'Axis 6'];
 
 function rows() {
     const mk = (team: string, names: string[]) => names.map((name, i) => ({

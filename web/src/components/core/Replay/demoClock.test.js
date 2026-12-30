@@ -6,9 +6,10 @@ import {
     buildClockTimeline, clockAt, findClock, parseClock, formatClock, halfLabel,
 } from './demoClock';
 
-// Two real archived matches (e2e/repro/fixtures). CHI1-1783302239 is the one
-// whose post-halftime warmup clock passes through the same 19:47 its first half
-// read, with every one of those warmup time_syncs still stamped `half: 1`.
+// Two real archived matches (e2e/repro/fixtures), with synthetic SteamIDs, names
+// and chat. CHI1-1783302239 is the one whose post-halftime warmup clock passes
+// through the same 19:47 its first half read, with every one of those warmup
+// time_syncs still stamped `half: 1`.
 const FIXTURES = path.resolve(__dirname, '../../../../../e2e/repro/fixtures');
 
 function load(name) {

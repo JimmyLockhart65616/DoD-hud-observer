@@ -24,8 +24,8 @@
  *    receives them, not when the kill happened, and buffered delivery can cross a
  *    half boundary. Timed analytics belong on `producer_match_id` /
  *    `producer_half` / `event_epoch` where a producer supplies them.
- *  - STEAMID FORMAT. `hlstats_PlayerUniqueIds.uniqueId` holds `1:748805` — no
- *    `STEAM_0:` prefix. The HUD's own `user_id` is the full `STEAM_0:1:748805`.
+ *  - STEAMID FORMAT. `hlstats_PlayerUniqueIds.uniqueId` holds `1:2000000011` — no
+ *    `STEAM_0:` prefix. The HUD's own `user_id` is the full `STEAM_0:1:2000000011`.
  *    Use `toHlstatsUniqueId` / `toHudSteamId` to cross that boundary; comparing
  *    the two raw forms silently matches nothing.
  */
@@ -83,12 +83,12 @@ export function withExecutionCap(sql: string, ms: number = MAX_EXECUTION_TIME_MS
     return trimmed.replace(/^SELECT/i, `SELECT /*+ MAX_EXECUTION_TIME(${ms}) */`);
 }
 
-/** `STEAM_0:1:748805` (HUD form) -> `1:748805` (hlstats form). */
+/** `STEAM_0:1:2000000011` (HUD form) -> `1:2000000011` (hlstats form). */
 export function toHlstatsUniqueId(steamId: string): string {
     return String(steamId).replace(/^STEAM_[0-9]+:/i, '');
 }
 
-/** `1:748805` (hlstats form) -> `STEAM_0:1:748805` (HUD form). */
+/** `1:2000000011` (hlstats form) -> `STEAM_0:1:2000000011` (HUD form). */
 export function toHudSteamId(uniqueId: string): string {
     const raw = String(uniqueId);
     return /^STEAM_/i.test(raw) ? raw : `STEAM_0:${raw}`;

@@ -51,27 +51,27 @@ describe('statsdb read-only guard', () => {
 });
 
 describe('SteamID format boundary', () => {
-    // hlstats_PlayerUniqueIds.uniqueId stores `1:748805`; the HUD's user_id is
-    // `STEAM_0:1:748805`. Comparing the raw forms matches nothing at all, which
+    // hlstats_PlayerUniqueIds.uniqueId stores `1:2000000011`; the HUD's user_id is
+    // `STEAM_0:1:2000000011`. Comparing the raw forms matches nothing at all, which
     // reads exactly like a player with no history rather than like a bug.
     it('strips the STEAM_0: prefix for hlstats', () => {
-        expect(toHlstatsUniqueId('STEAM_0:1:748805')).toBe('1:748805');
+        expect(toHlstatsUniqueId('STEAM_0:1:2000000011')).toBe('1:2000000011');
     });
 
     it('leaves an already-short id alone', () => {
-        expect(toHlstatsUniqueId('1:748805')).toBe('1:748805');
+        expect(toHlstatsUniqueId('1:2000000011')).toBe('1:2000000011');
     });
 
     it('restores the prefix for HUD consumers', () => {
-        expect(toHudSteamId('1:748805')).toBe('STEAM_0:1:748805');
+        expect(toHudSteamId('1:2000000011')).toBe('STEAM_0:1:2000000011');
     });
 
     it('does not double-prefix', () => {
-        expect(toHudSteamId('STEAM_0:1:748805')).toBe('STEAM_0:1:748805');
+        expect(toHudSteamId('STEAM_0:1:2000000011')).toBe('STEAM_0:1:2000000011');
     });
 
     it('round-trips', () => {
-        const hud = 'STEAM_0:0:32793027';
+        const hud = 'STEAM_0:0:2000000002';
         expect(toHudSteamId(toHlstatsUniqueId(hud))).toBe(hud);
     });
 });
@@ -123,7 +123,7 @@ describe('aggregate coercion', () => {
     // against a seeded MySQL 8 before this test was written.
     it("turns the driver's aggregate strings into numbers", () => {
         const raw = {
-            steam_id: '1:748805', name: 'iH. Naes',
+            steam_id: '1:2000000011', name: 'xx. Player 11',
             matches: '1', kills: '70', deaths: '49', headshots: '12',
             damage: '8440', team_kills: '1', suicides: '0',
         };
@@ -136,13 +136,13 @@ describe('aggregate coercion', () => {
 
     it('leaves non-numeric columns alone', () => {
         const out = statsDb.toNumbers(
-            { name: 'iH. Naes', steam_id: '1:748805', kills: '70' },
+            { name: 'xx. Player 11', steam_id: '1:2000000011', kills: '70' },
             statsDb.CAREER_NUMERIC,
         ) as Record<string, unknown>;
-        expect(out.name).toBe('iH. Naes');
+        expect(out.name).toBe('xx. Player 11');
         // steam_id is NOT in CAREER_NUMERIC — coercing it would turn
-        // '1:748805' into NaN and destroy the identity.
-        expect(out.steam_id).toBe('1:748805');
+        // '1:2000000011' into NaN and destroy the identity.
+        expect(out.steam_id).toBe('1:2000000011');
     });
 
     it('does not coerce a value that only looks numeric-ish', () => {

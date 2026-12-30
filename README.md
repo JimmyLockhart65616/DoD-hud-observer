@@ -4,7 +4,7 @@ Live broadcast overlay for **Day of Defeat 1.3** — an OBS browser source that 
 
 ![DoD HUD Observer](web/public/help/hud-overview.png)
 
-Part of the [KTP League](https://github.com/afraznein) competitive infrastructure, originally retrofit from the CS 1.6 HUD Observer project. See [KTP Stack Dependencies](#ktp-stack-dependencies) for the repos this depends on.
+Part of the [KTP League](https://github.com/afraznein) competitive infrastructure, adapted from the CS 1.6 [CS HUD Observer](https://github.com/Counter-Strike-HUD/cs-hud-observer) project (see [Credits](#credits)). See [KTP Stack Dependencies](#ktp-stack-dependencies) for the repos this depends on.
 
 ## Viewer Guide
 
@@ -107,6 +107,16 @@ Two DoD servers come up on `localhost:27016` and `localhost:27017`, posting inge
 
 For frontend-only iteration with no game servers, this repo's own `docker-compose.yml` spins up just the web-server container (backend + frontend + mocker-ready).
 
+## Running at a LAN Event
+
+The overlay has been used at a LAN event that didn't have dedicated internet hosting. [Tailscale](https://tailscale.com) made it possible to set up the infrastructure there and get real-time stats and events to the HUD, so viewers around the world could watch.
+
+What in this repo helps on site:
+
+- **Ingest address:** the plugin posts to whatever `dod_hud_url` is set to in [`hud_observer.cfg`](deploy/hud_observer.cfg.example), so the game server only needs a route to the backend.
+- **`/hq`:** an operations board that shows every reporting server on one screen, for a venue monitor.
+- **`/watch`:** servers without an HLTV proxy still appear in the picker, just without a connect address.
+
 ## KTP Stack Dependencies
 
 This project is part of the [KTP League](https://github.com/afraznein) competitive infrastructure. Runtime dependencies:
@@ -154,6 +164,10 @@ pipeline, and never commit operator secrets).
 To report a security issue, see [SECURITY.md](SECURITY.md). Please don't open a
 public issue for anything involving a key, password, or exposed endpoint.
 
+## Credits
+
+DoD HUD Observer is a fork of [CS HUD Observer](https://github.com/Counter-Strike-HUD/cs-hud-observer), a stream overlay for Counter-Strike 1.6 by [kallefrombosnia](https://github.com/kallefrombosnia), with AMXX plugins by [Bog1sh4](https://github.com/Bog1sh4). Thanks to them and the other contributors for the project this one is built on.
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), the same license as the original project.

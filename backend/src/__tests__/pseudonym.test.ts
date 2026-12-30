@@ -73,7 +73,7 @@ describe('pseudonym — token mechanics', () => {
     });
 
     it('never emits anything resembling the input id', () => {
-        expect(mintPlayerId('STEAM_0:0:748805', 'host')).not.toMatch(STEAMID_RE);
+        expect(mintPlayerId('STEAM_0:0:2000000011', 'host')).not.toMatch(STEAMID_RE);
     });
 
     it('resolves a minted token back, and only in this process', () => {
@@ -161,7 +161,7 @@ describe('pseudonym — the event walker', () => {
     it('rewrites steam_id on league stats rows', () => {
         const rows = [
             { match_id: '1777859644-ATL1', half: 0, player_id: 88,
-              name: '[bb] reppo', steam_id: 'STEAM_0:0:104450108', kills: 67 },
+              name: '[xx] Player 18', steam_id: 'STEAM_0:0:2000000018', kills: 67 },
             { match_id: '1777859644-ATL1', half: 1, player_id: 91,
               name: 'someone', steam_id: 'STEAM_0:1:22222', kills: 12 },
         ];
@@ -171,13 +171,13 @@ describe('pseudonym — the event walker', () => {
         expect(out[0].steam_id).toMatch(/^p_[0-9a-f]{16}$/);
         expect(out[0].steam_id).not.toBe(out[1].steam_id);
         // The box score itself must survive intact — only identity changes.
-        expect(out[0].name).toBe('[bb] reppo');
+        expect(out[0].name).toBe('[xx] Player 18');
         expect(out[0].kills).toBe(67);
         expect(out[0].match_id).toBe('1777859644-ATL1');
     });
 
     it('scopes stats rows per match, so one player is unlinkable across matches', () => {
-        const row = { steam_id: 'STEAM_0:0:104450108' };
+        const row = { steam_id: 'STEAM_0:0:2000000018' };
         expect(pseudonymize(row, 'match-A').steam_id)
             .not.toBe(pseudonymize(row, 'match-B').steam_id);
     });
